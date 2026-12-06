@@ -94,7 +94,9 @@ url_input = st.text_input(
 
 if st.button("🔍 Periksa URL", type="primary", use_container_width=True):
     if not url_input.strip():
+        st.toast("⚠️ Kolom URL masih kosong!")
         st.warning("⚠️ Mohon masukkan URL terlebih dahulu.")
+        st.stop()
     else:
         features = extract_features(url_input)
         X_input = pd.DataFrame([features])[feature_cols]
@@ -105,7 +107,7 @@ if st.button("🔍 Periksa URL", type="primary", use_container_width=True):
         st.divider()
 
         if prediction == 1:
-            st.error("# 🚨 PHISHING TERDETEKSI BROK WASPADA NIGGA!")
+            st.error("# 🚨 PHISHING TERDETEKSI, HARAP WASPADA!")
             st.markdown(f"""
             ### ⚠️ PERINGATAN!
             URL yang kamu masukkan **terindikasi kuat sebagai PHISHING**.
@@ -116,9 +118,9 @@ if st.button("🔍 Periksa URL", type="primary", use_container_width=True):
             perbankan di situs ini!
             """)
         else:
-            st.success("# ✅ URL TERLIHAT AMAN SANTAI DULU SLUR")
+            st.success("# ✅ URL TERINDIKASI AMAN")
             st.markdown(f"""
-            ### 👍🏿 Kemungkinan Aman
+            ### Kemungkinan Aman
             URL yang kamu masukkan **terlihat aman** menurut model kami.
             
             **Tingkat Keyakinan Model:** `{probability[0] * 100:.2f}%`
